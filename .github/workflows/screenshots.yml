@@ -68,6 +68,7 @@ jobs:
           PBI_TV26: ${{ secrets.PBI_TV26 }}
           PBI_TV27: ${{ secrets.PBI_TV27 }}
           PBI_TV28: ${{ secrets.PBI_TV28 }}
+          PBI_TV29: ${{ secrets.PBI_TV29 }}
           PBI_ROTATE: ${{ secrets.PBI_ROTATE }}
           PBI_ROT_34: ${{ secrets.PBI_ROT_34 }}
           PBI_ROT_7: ${{ secrets.PBI_ROT_7 }}
