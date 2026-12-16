@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TV 31</title>
+<style>
+  html, body { margin: 0; padding: 0; background-color: black; width: 100%; height: 100%; overflow: hidden; }
+  #image { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: fill; display: block; background-color: black; }
+</style>
+</head>
+<body>
+<img id="image" alt="" />
+<script>
+  var KEY = "qoo6yhqfkz";
+  var PREFIX = "rtv31-";
+  var COUNT = 9;        // number of dashboards in the rotation
+  var SWITCH_SECONDS = 30;      // time on each dashboard
+
+  var shown = document.getElementById("image");
+  var current = -1;
+
+  // Same address for 5 minutes, so the TV re-downloads each picture at most every 5 minutes.
+  function stamp() { return Math.floor(new Date().getTime() / 300000); }
+
+  function showNext(tries) {
+    if (tries >= COUNT) { setTimeout(function () { showNext(0); }, SWITCH_SECONDS * 1000); return; }
+    var i = (current + 1) % COUNT;
+    var next = new Image();
+    next.onload = function () {
+      current = i;
+      shown.src = next.src;
+      setTimeout(function () { showNext(0); }, SWITCH_SECONDS * 1000);
+    };
+    next.onerror = function () { current = i; showNext(tries + 1); }; // skip a missing picture
+    next.src = "img/" + PREFIX + (i + 1) + "-" + KEY + ".png?t=" + stamp();
+  }
+  showNext(0);
+
+  // full page reload every 6 hours keeps old TV browsers from slowing down
+  setTimeout(function () { location.reload(); }, 6 * 60 * 60 * 1000);
+</script>
+</body>
+</html>
