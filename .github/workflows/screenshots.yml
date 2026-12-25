@@ -70,7 +70,7 @@ jobs:
           PBI_TV28: ${{ secrets.PBI_TV28 }}
           PBI_TV29: ${{ secrets.PBI_TV29 }}
           PBI_TV30: ${{ secrets.PBI_TV30 }}
-          BELT_PC: ${{ secrets.BELT_PC }}
+          PBI_TV32: ${{ secrets.BELT_PC }}
           PBI_ROTATE: ${{ secrets.PBI_ROTATE }}
           PBI_ROT_34: ${{ secrets.PBI_ROT_34 }}
           PBI_ROT_7: ${{ secrets.PBI_ROT_7 }}
